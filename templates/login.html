@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2 style="text-align: center">Login</h2>
+    
+    <div class="myhead">
+        <h2>Welcome Back</h2>
+        <p>Please enter your credentials to login</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <label>Username:</label><br>
+        <input type="text" name="username" required><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" required><br><br>
+
+        <input type="submit" value="Login">
+    </form>
+
+    <br>
+    <!-- Show signup link only for employees -->
+    {% if user_type == "employee" %}
+    <div class="myhead">
+        <a href="{{ url_for('signup') }}">Create an account</a>
+    </div>
+    {% endif %}
+
+    
+<div class="myhead" style="display: flex; justify-content: center; margin-top: 20px;">
+    <a href="{{ url_for('index') }}" class="hr-btn hr-admin-btn" style="padding: 6px 12px; min-width: unset; text-align: center;">
+        <i class="fas fa-arrow-left hr-btn-icon"></i>
+        <span class="hr-btn-text">Back</span>
+    </a>
+</div>
+
+
+
+</body>
+</html>

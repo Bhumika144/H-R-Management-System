@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Payroll</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Add Payroll Record</h2>
+
+    <form method="POST" action="{{ url_for('add_payroll') }}">
+        <label>Employee:</label><br>
+        <select name="employee_id" required>
+            <option value="">Select Employee</option>
+            {% for emp in employees %}
+            <option value="{{ emp.EmployeeID }}">{{ emp.Name }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Basic Salary:</label><br>
+        <input type="number" name="basic_salary" step="0.01" required><br><br>
+
+        <label>Allowances:</label><br>
+        <input type="number" name="allowances" step="0.01" required><br><br>
+
+        <label>Deductions:</label><br>
+        <input type="number" name="deductions" step="0.01" required><br><br>
+
+        <label>Pay Date:</label><br>
+        <input type="date" name="pay_date" required><br><br>
+
+        <input type="submit" value="Add Payroll">
+    </form>
+
+    <br>
+    <a href="{{ url_for('payrolls') }}">Back to Payroll Records</a>
+</body>
+</html>

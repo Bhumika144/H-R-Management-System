@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Attendance Records</h2>
+    <a href="{{ url_for('mark_attendance') }}">Mark Attendance</a><br><br>
+
+   
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Employee Name</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        {% for rec in records %}
+        <tr>
+            <td>{{ rec.AttendanceID }}</td>
+            <td>{{ rec.Name }}</td>
+            <td>{{ rec.Date }}</td>
+            <td>{{ rec.Status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

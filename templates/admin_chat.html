@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Management System - Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+   
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar would be here based on your existing code -->
+        
+        <div class="main-content">
+            <a href="/chat" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back 
+            </a>
+            
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2><i class="fas fa-comments"></i> Chat with <span class="employee-name">{{ employee }}</span></h2>
+                    <div class="status">
+                        <span class="status-indicator"></span>
+                        Active now
+                    </div>
+                </div>
+                
+                <div class="chat-box">
+                    {% for chat in chats %}
+                    <div class="message {% if chat.sender == 'You' %}sent{% else %}received{% endif %}">
+                        <span class="message-sender">{{ chat.sender }}</span>
+                        <div class="message-content">
+                            {{ chat.message }}
+                        </div>
+                        <span class="message-time">{{ chat.timestamp }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <form action="/send_message" method="POST" class="chat-form">
+                    <input type="hidden" name="receiver" value="{{ employee }}">
+                    <input type="text" name="message" placeholder="Type a message..." required>
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-scroll to the bottom of the chat
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatBox = document.querySelector('.chat-box');
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // Focus on the message input
+            document.querySelector('input[name="message"]').focus();
+        });
+        
+        // Simple message sending animation
+        document.querySelector('.chat-form').addEventListener('submit', function(e) {
+            const messageInput = this.querySelector('input[name="message"]');
+            if (messageInput.value.trim() !== '') {
+                // Add a temporary visual feedback
+                const submitBtn = this.querySelector('button');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                
+                // Revert after a short delay (in case the form submission is slow)
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

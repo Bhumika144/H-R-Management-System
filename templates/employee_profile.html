@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-table {
+            width: 60%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            font-family: 'Poppins', sans-serif;
+        }
+        .profile-table th, .profile-table td {
+            border: 1px solid #ccc;
+            padding: 10px 15px;
+            text-align: left;
+        }
+        .profile-table th {
+            background-color: #f2f2f2;
+        }
+        .back-link {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-decoration: none;
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+        }
+        .back-link i {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align:center;">Employee Profile</h1>
+
+    {% if employee %}
+    <table class="profile-table">
+        <tr>
+            <th>ID</th>
+            <td>{{ employee.EmployeeID }}</td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td>{{ employee.Name }}</td>
+        </tr>
+        <tr>
+            <th>Contact</th>
+            <td>{{ employee.Contact }}</td>
+        </tr>
+        <tr>
+            <th>Job Title</th>
+            <td>{{ employee.JobTitle }}</td>
+        </tr>
+        <tr>
+            <th>Department</th>
+            <td>{{ employee.Department }}</td>
+        </tr>
+        <tr>
+            <th>Join Date</th>
+            <td>{{ employee.JoinDate }}</td>
+        </tr>
+    </table>
+    {% else %}
+        <p style="text-align:center;">{{ message }}</p>
+    {% endif %}
+
+    <a href="/employee_dashboard" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+</body>
+</html>

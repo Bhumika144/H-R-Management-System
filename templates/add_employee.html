@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <h2>Add New Employee</h2>
+
+    <form method="POST" action="{{ url_for('add_employee') }}">
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Contact:</label><br>
+        <input type="text" name="contact" required><br><br>
+
+        <label>Job Title:</label><br>
+        <input type="text" name="jobtitle" required><br><br>
+
+        <label>Department:</label><br>
+        <input type="text" name="department" required><br><br>
+
+        <label>Join Date:</label><br>
+        <input type="date" name="joindate" required><br><br>
+
+        <input type="submit" value="Add Employee">
+    </form>
+
+    <br>
+    <a href="{{ url_for('employees') }}">Back to Employees List</a>
+</body>
+</html>

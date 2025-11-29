@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overall Employee Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Overall Employee Report</h2>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Total Salary Paid</th>
+            <th>Days Present</th>
+            <th>Days Absent</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.EmployeeID }}</td>
+            <td>{{ row.Name }}</td>
+            <td>{{ row.Department }}</td>
+            <td>{{ row.TotalSalary }}</td>
+            <td>{{ row.DaysPresent or 0 }}</td>
+            <td>{{ row.DaysAbsent or 0 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<div class="employee-chat-container">
+    <div class="employee-chat-header">
+        <div class="hr-avatar">HR</div>
+        <div class="hr-info">
+            <div class="hr-name">HR Department</div>
+            <div class="hr-status">
+                <span class="status-indicator"></span>
+                Online - Usually replies within minutes
+            </div>
+        </div>
+    </div>
+    
+    <div class="employee-chat-box">
+        {% if chats %}
+            {% for chat in chats %}
+            <div class="chat-message {% if chat.sender == 'HR' or chat.sender == 'hr' %}message-hr{% else %}message-employee{% endif %}">
+                <span class="message-sender">{{ chat.sender }}</span>
+                <div class="message-content">
+                    {{ chat.message }}
+                </div>
+                <span class="message-time">{{ chat.timestamp }}</span>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-chat">
+                <i class="fas fa-comments"></i>
+                <p>No messages yet. Start a conversation with HR!</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <form action="/send_message" method="POST" class="employee-chat-form">
+        <input type="text" name="message" placeholder="Type a message..." required>
+        <div class="chat-actions">
+            <button type="button" class="attachment-btn" title="Attach file">
+                <i class="fas fa-paperclip"></i>
+            </button>
+            <button type="submit">
+                <i class="fas fa-paper-plane"></i> Send
+            </button>
+        </div>
+    </form>
+
+     <a href="/employee_dashboard" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+</div>

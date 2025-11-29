@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2 class="username">Welcome {{ session['user'] }}</h2>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li>
+                        <a href="{{ url_for('employees') }}" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Manage Employees</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('payrolls') }}" class="nav-link">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Manage Payroll</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('attendance') }}" class="nav-link">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>View Attendance</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('mark_attendance') }}" class="nav-link">
+                            <i class="fas fa-edit"></i>
+                            <span>Mark Attendance</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('overall_report') }}" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>View Overall Report</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('chat') }}" class="nav-link">
+                            <i class="fas fa-comments"></i>
+                            <span>Employee Chats</span>
+                            <span class="badge bg-danger">{{ new_messages_count }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="logout-container">
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <h1>Dashboard Overview</h1>
+                <div class="date-display">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="current-date"></span>
+                </div>
+            </header>
+
+            <!-- Stats Section -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Employees</h3>
+                        <p class="stat-value">{{ total_employees }}</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3>Present Today</h3>
+                        <p class="stat-value">{{ present_today }}</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div class="stat-info">
+                        <h3>Pending Payroll</h3>
+                        <p class="stat-value">{{ pending_payroll }}</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>Alerts</h3>
+                        <p class="stat-value">{{ alerts }}</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+
+                <!-- Recent Activity -->
+<div class="recent-activity">
+    <h2>Recent Activity</h2>
+
+    <div class="activity-list">
+
+        {% if activities and activities|length > 0 %}
+            {% for act in activities %}
+            <div class="activity-item">
+                <div class="activity-icon"><i class="fas fa-bell"></i></div>
+                <div class="activity-details">
+                    <p>{{ act.activity }}</p>
+                    <small>{{ act.created_at }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No recent activity available.</p>
+        {% endif %}
+
+    </div>
+</div>
+
+
+        </main>
+    </div>
+
+    <script>
+        // Display current date
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+    </script>
+
+</body>
+
+</html>

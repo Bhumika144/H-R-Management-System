@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h2>Mark Attendance</h2>
+
+    <form method="POST" action="{{ url_for('mark_attendance') }}">
+        <label>Date:</label><br>
+        <input type="date" name="date" required><br><br>
+
+        <table>
+            <tr>
+                <th>Employee Name</th>
+                <th>Status</th>
+            </tr>
+            {% for emp in employees %}
+            <tr>
+                <td>
+                    {{ emp.Name }}
+                    <input type="hidden" name="employee_id[]" value="{{ emp.EmployeeID }}">
+                </td>
+                <td>
+                    <select name="status[]" required>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Leave">Leave</option>
+                    </select>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+        <input type="submit" value="Submit Attendance">
+    </form>
+
+    <br>
+    <a href="{{ url_for('attendance') }}">Back to Attendance Records</a>
+</body>
+
+</html>

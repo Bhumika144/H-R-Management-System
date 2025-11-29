@@ -1,0 +1,58 @@
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+
+<div class="chat-list-container">
+    <div class="chat-list-header">
+        <h2><i class="fas fa-comments"></i> Employee Chats</h2>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search employees...">
+        </div>
+    </div>
+    
+    <ul class="employee-chat-list">
+        {% for emp in employees %}
+        <a href="/chat/{{ emp.sender }}" class="employee-chat-item">
+            <div class="employee-avatar">
+                {{ emp.sender[0]|upper }}{{ emp.sender[1]|upper if emp.sender|length > 1 else "" }}
+            </div>
+            <div class="employee-info">
+                <div class="employee-name">{{ emp.sender }}</div>
+                <div class="last-message">
+                    {% if emp.last_message %}
+                        {{ emp.last_message }}
+                    {% else %}
+                        Start a conversation with {{ emp.sender }}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="chat-meta">
+                <div class="last-time">
+                    {% if emp.last_time %}
+                        {{ emp.last_time }}
+                    {% else %}
+                        Just now
+                    {% endif %}
+                </div>
+                {% if emp.unread_count and emp.unread_count > 0 %}
+                <div class="unread-badge">{{ emp.unread_count }}</div>
+                {% endif %}
+            </div>
+        </a>
+        {% else %}
+        <div class="no-chats">
+            <i class="fas fa-comment-slash"></i>
+            <p>No employee chats available</p>
+        </div>
+        {% endfor %}
+    </ul>
+</div>
+
+  <a href="/admin_dashboard" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>

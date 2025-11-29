@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+   
+  </style>
+</head>
+<body>
+  <div class="hr-container">
+    <div class="hr-card">
+      <div class="hr-header">
+        <h1 class="hr-title">HR Management System</h1>
+        <p class="hr-subtitle">Select your role to continue</p>
+      </div>
+
+      <div class="hr-btn-container">
+        <a href="/login" class="hr-btn hr-admin-btn">
+          <i class="fas fa-user-shield hr-btn-icon"></i>
+          <span class="hr-btn-text">Admin Login</span>
+        </a>
+        <a href="/signup" class="hr-btn hr-employee-btn">
+          <i class="fas fa-users hr-btn-icon"></i>
+          <span class="hr-btn-text">Employee Login</span>
+        </a>
+      </div>
+      
+      <div class="hr-footer">
+        <p class="hr-footer-text">Secure HR Management Platform</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
